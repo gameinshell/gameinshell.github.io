@@ -4,20 +4,148 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GameinShell</title>
+  <meta name="description" content="Game industry insights, weekly roundups, and notes on indie games in China.">
   <style>
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center;
-           font-family: ui-monospace, monospace; background: #f4f4f4; color: #222; }
-    main { max-width: 640px; padding: 48px 24px; text-align: center; }
-    h1 { font-size: 40px; letter-spacing: 2px; margin: 0 0 12px; }
-    p { line-height: 1.6; color: #555; }
-    code { background: #e8e8e8; padding: 2px 6px; }
+    :root{--bg:#fff;--surface:#f5f6f7;--line:#e2e5e8;--text:#1c2024;--muted:#667079;--accent:#2f6fed}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:880px;margin:0 auto;padding:32px 24px 64px}
+    header{display:flex;align-items:baseline;justify-content:space-between;padding-bottom:20px;border-bottom:1px solid var(--line)}
+    .brand{font-size:20px;font-weight:600;letter-spacing:.3px}
+    nav{font-size:13px;color:var(--muted)}
+    nav a{margin-left:18px}
+    nav a:hover{color:var(--accent)}
+    .eyebrow{display:flex;align-items:center;gap:8px;margin:28px 0 12px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+    .dot{width:8px;height:8px;background:var(--accent);display:inline-block}
+    .hero{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+    .hero:hover{border-color:var(--accent)}
+    .cover{height:240px;background:var(--surface);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px}
+    .hero-body{padding:24px}
+    .hero h1{font-size:24px;line-height:1.35;margin:0 0 10px;font-weight:600}
+    .hero p{font-size:14px;color:var(--muted);margin:0 0 14px}
+    .meta{font-size:12px;color:var(--muted)}
+    .section-head{display:flex;align-items:baseline;justify-content:space-between;margin:36px 0 14px}
+    .section-head h2{font-size:15px;margin:0;font-weight:600}
+    .section-head span{font-size:12px;color:var(--muted)}
+    .rail{display:flex;gap:14px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+    .card{flex:0 0 236px;border:1px solid var(--line);border-radius:10px;overflow:hidden;scroll-snap-align:start}
+    .card:hover{border-color:var(--accent)}
+    .card-cover{height:86px;background:var(--surface)}
+    .card-body{padding:14px}
+    .card h3{font-size:14px;line-height:1.45;margin:0;font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .card .meta{margin-top:10px}
+    footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+    footer a:hover{color:var(--accent)}
+    @media(max-width:640px){.wrap{padding:24px 16px 48px}.brand{font-size:18px}.cover{height:180px}.hero h1{font-size:20px}.card{flex-basis:200px}}
   </style>
 </head>
 <body>
-  <main>
-    <h1>GameinShell</h1>
-    <p>Welcome to GameinShell.</p>
-    <p>Edit <code>index.html</code> in this repo to build the site.</p>
-  </main>
+  <div class="wrap">
+    <header>
+      <div class="brand">GameinShell</div>
+      <nav aria-label="Main navigation">
+        <a href="#more">Articles</a>
+        <a href="https://shared-lace-09f.notion.site/40e3dfd4c17480e6b2b3d9ce76061b1c?v=40e3dfd4c17480258803000ca9e85a2e&amp;pvs=18">About</a>
+      </nav>
+    </header>
+
+    <main>
+      <section aria-label="Latest article">
+        <div class="eyebrow"><span class="dot"></span><span>Latest</span></div>
+        <a class="hero" href="https://shared-lace-09f.notion.site/China-s-weekly-game-industry-Roundup-212-game-licenses-approved-in-November-Burn-Nor-Blaze-unveile-42e3dfd4c1748036a1d1f801a3f31329?pvs=25">
+          <div class="cover">Cover area</div>
+          <div class="hero-body">
+            <h1>China's weekly game industry Roundup: 212 game licenses approved in November, Burn Nor Blaze unveiled</h1>
+            <p>A concise briefing on approvals, new reveals, and the week's market signals.</p>
+            <div class="meta">Roundup &middot; Nov 2026</div>
+          </div>
+        </a>
+      </section>
+
+      <section id="more" aria-label="More stories">
+        <div class="section-head">
+          <h2>More stories</h2>
+          <span>Scroll to explore</span>
+        </div>
+        <div class="rail">
+          <a class="card" href="https://shared-lace-09f.notion.site/China-s-weekly-game-industry-Roundup-Azur-Promilia-tops-100-million-yuan-on-launch-day-Phantom-Bla-4273dfd4c17480a6ba71c93e106f040f?pvs=25">
+            <div class="card-cover"></div>
+            <div class="card-body">
+              <h3>China's weekly game industry Roundup: Azur Promilia tops 100 million yuan on launch day, Phantom Blade Zero hits 95% positive</h3>
+              <div class="meta">Roundup &middot; Nov 2026</div>
+            </div>
+          </a>
+          <a class="card" href="https://shared-lace-09f.notion.site/China-s-weekly-game-industry-Roundup-China-Korea-FTA-Breakthrough-WePlay-10th-Anniversary-and-Q3--4203dfd4c174806a8e8cf8d3405a1c56?pvs=25">
+            <div class="card-cover"></div>
+            <div class="card-body">
+              <h3>China's weekly game industry Roundup: China-Korea FTA Breakthrough, WePlay 10th Anniversary, and Q3 Earnings</h3>
+              <div class="meta">Roundup &middot; Oct 2026</div>
+            </div>
+          </a>
+          <a class="card" href="https://shared-lace-09f.notion.site/Is-Tencent-the-Force-Behind-Chinese-Single-Player-Games-Going-Global-41f3dfd4c1748066939efb8c932af187?pvs=25">
+            <div class="card-cover"></div>
+            <div class="card-body">
+              <h3>Is Tencent the Force Behind Chinese Single-Player Games Going Global?</h3>
+              <div class="meta">Analysis</div>
+            </div>
+          </a>
+          <a class="card" href="https://shared-lace-09f.notion.site/Phantom-Blade-Zero-Backed-by-Tencent-Hero-Games-and-IDG-Project-OVERKILL-Enters-China-4193dfd4c1748047b1def1427bbb8977?pvs=25">
+            <div class="card-cover"></div>
+            <div class="card-body">
+              <h3>Phantom Blade Zero Backed by Tencent, Hero Games and IDG; Project OVERKILL Enters China</h3>
+              <div class="meta">News</div>
+            </div>
+          </a>
+          <a class="card" href="https://shared-lace-09f.notion.site/If-Gujian-3-Had-the-Same-Chance-as-Black-Myth-Wukong-and-Phantom-Blade-Zero-How-Far-Could-It-Have--4173dfd4c174803ca3afcc622486ebe4?pvs=25">
+            <div class="card-cover"></div>
+            <div class="card-body">
+              <h3>If Gujian 3 Had the Same Chance as Black Myth: Wukong and Phantom Blade Zero, How Far Could It Have Gone?</h3>
+              <div class="meta">Feature</div>
+            </div>
+          </a>
+          <a class="card" href="https://shared-lace-09f.notion.site/Stable-Game-Approvals-and-Phantom-Blade-Zero-s-Market-Validation-Interactive-Film-Games-Move-Onto-P-4113dfd4c1748084bb83c5a38d9f7239?pvs=25">
+            <div class="card-cover"></div>
+            <div class="card-body">
+              <h3>Stable Game Approvals and Phantom Blade Zero's Market Validation, Interactive Film Games Move Onto Platforms</h3>
+              <div class="meta">Roundup</div>
+            </div>
+          </a>
+          <a class="card" href="https://shared-lace-09f.notion.site/What-Games-Are-in-China-Hero-Project-Phase-3-40f3dfd4c17480f587fbebae6a650157?pvs=25">
+            <div class="card-cover"></div>
+            <div class="card-body">
+              <h3>What Games Are in China Hero Project Phase 3?</h3>
+              <div class="meta">Feature</div>
+            </div>
+          </a>
+          <a class="card" href="https://shared-lace-09f.notion.site/From-Rainblood-to-Phantom-Blade-Zero-A-Series-Overview-40e3dfd4c174806e98f5f044a96d8e32?pvs=25">
+            <div class="card-cover"></div>
+            <div class="card-body">
+              <h3>From Rainblood to Phantom Blade Zero: A Series Overview</h3>
+              <div class="meta">Feature</div>
+            </div>
+          </a>
+          <a class="card" href="https://shared-lace-09f.notion.site/The-Brief-Guide-for-indie-games-to-enter-the-Chinese-gaming-market-40e3dfd4c17480babd0bd621723fa2ba?pvs=25">
+            <div class="card-cover"></div>
+            <div class="card-body">
+              <h3>The Brief Guide for indie games to enter the Chinese gaming market</h3>
+              <div class="meta">Guide</div>
+            </div>
+          </a>
+          <a class="card" href="https://shared-lace-09f.notion.site/40e3dfd4c17480e6b2b3d9ce76061b1c?v=40e3dfd4c17480258803000ca9e85a2e&amp;pvs=18">
+            <div class="card-cover"></div>
+            <div class="card-body">
+              <h3>Connect to the Eastern game</h3>
+              <div class="meta">About</div>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a href="https://shared-lace-09f.notion.site/GameinShell-40e3dfd4c17480be9ab9eb68c01b2957">Archive on Notion</a>
+    </footer>
+  </div>
 </body>
 </html>
