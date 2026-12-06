@@ -58,16 +58,23 @@
     .contact dd { margin:0; }
     .contact a { border-bottom:1px solid var(--ink); padding-bottom:1px; }
     .contact a:hover { color:var(--accent); border-color:var(--accent); }
-    .x-panel { border:1px solid var(--line); display:flex; flex-direction:column; min-height:420px; }
+    .x-panel { border:1px solid var(--line); display:flex; flex-direction:column; }
     .x-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; border-bottom:1px solid var(--line); }
     .x-id { display:flex; align-items:center; gap:10px; }
     .x-mark { width:22px; height:22px; display:grid; place-items:center; background:var(--ink); color:#fff; font-size:12px; font-weight:600; }
     .x-name { font-size:13px; font-weight:600; line-height:1.2; }
     .x-handle { display:block; font-size:11px; color:var(--muted); }
     .x-head a:hover { color:var(--accent); }
-    .x-feed { padding:10px 12px; flex:1; min-height:340px; }
-    .x-fallback { padding:26px 20px; font-size:13px; line-height:1.7; color:var(--muted); }
-    .x-fallback strong { display:block; color:var(--ink); font-size:14px; margin-bottom:6px; }
+    .x-body { padding:20px; flex:1; }
+    .x-note { font-size:13px; line-height:1.7; color:var(--muted); }
+    .x-note + .x-posts { margin-top:16px; }
+    .x-posts { list-style:none; padding:0; margin:0; }
+    .x-post { padding:14px 0; border-top:1px solid var(--line); }
+    .x-post:first-child { border-top:0; padding-top:0; }
+    .x-post time { display:block; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+    .x-pin { display:inline-block; font-size:9px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); border:1px solid var(--accent); padding:1px 5px; margin-bottom:7px; }
+    .x-post p { font-size:13.5px; line-height:1.65; color:#2b2b2b; }
+    .x-post:hover p { color:var(--ink); }
     .x-follow { display:flex; align-items:center; justify-content:center; gap:8px; padding:13px 16px; border-top:1px solid var(--line); font-size:12px; letter-spacing:.02em; }
     .x-follow:hover { color:var(--accent); }
     .colophon { display:flex; justify-content:space-between; margin-top:56px; padding:20px 0 25px; border-top:1px solid var(--line); color:var(--muted); font-size:9px; letter-spacing:.09em; text-transform:uppercase; }
@@ -150,18 +157,9 @@
               <a href="https://x.com/RealGameinshell" target="_blank" rel="noopener" style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">View</a>
             </div>
 
-            <div class="x-feed" id="x-feed">
-              <a class="twitter-timeline"
-                 data-height="420"
-                 data-theme="light"
-                 data-chrome="noheader nofooter transparent"
-                 data-dnt="true"
-                 href="https://twitter.com/RealGameinshell?ref_src=twsrc%5Etfw">Posts by @RealGameinshell</a>
-            </div>
-
-            <div class="x-fallback" id="x-fallback" hidden>
-              <strong>Live posts are loading on x.com only.</strong>
-              The timeline embed needs access to X, which is not reachable from some networks. Open the profile to read the latest posts.
+            <div class="x-body">
+              <p class="x-note" id="x-note">Short notes on Chinese games, posted as news breaks.</p>
+              <ul class="x-posts" id="x-posts" hidden></ul>
             </div>
 
             <a class="x-follow" href="https://x.com/RealGameinshell" target="_blank" rel="noopener">Follow @RealGameinshell on X &nbsp;&rarr;</a>
@@ -176,25 +174,44 @@
     </footer>
   </div>
 
-  <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
   <script>
-    // graceful degradation: if the X widget cannot render, show a plain fallback
+    // Posts are read from about/posts.json so the panel can be updated without rebuilding the page.
     (function () {
-      var feed = document.getElementById('x-feed');
-      var fallback = document.getElementById('x-fallback');
-      var tries = 0;
-      var timer = setInterval(function () {
-        tries += 1;
-        if (feed.querySelector('iframe')) {
-          clearInterval(timer);
-          return;
-        }
-        if (tries >= 12) {
-          clearInterval(timer);
-          feed.hidden = true;
-          fallback.hidden = false;
-        }
-      }, 500);
+      var list = document.getElementById('x-posts');
+      var note = document.getElementById('x-note');
+      fetch('posts.json', { cache: 'no-cache' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          var posts = (data && data.posts) || [];
+          posts = posts.filter(function (p) { return p && p.text; });
+          if (!posts.length) { return; }
+          posts.forEach(function (p) {
+            var li = document.createElement('li');
+            li.className = 'x-post';
+            var a = document.createElement('a');
+            a.href = p.url || 'https://x.com/RealGameinshell';
+            a.target = '_blank';
+            a.rel = 'noopener';
+            if (p.pinned) {
+              var pin = document.createElement('span');
+              pin.className = 'x-pin';
+              pin.textContent = 'Pinned';
+              a.appendChild(pin);
+            } else if (p.date) {
+              var t = document.createElement('time');
+              t.textContent = p.date;
+              a.appendChild(t);
+            }
+            var body = document.createElement('p');
+            body.textContent = p.text;
+            a.appendChild(body);
+            li.appendChild(a);
+            list.appendChild(li);
+          });
+          note.hidden = true;
+          list.hidden = false;
+        })
+        .catch(function () { /* keep the default note */ });
     })();
   </script>
 </body>
