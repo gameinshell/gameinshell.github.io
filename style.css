@@ -59,6 +59,10 @@ footer{border-top:3px double var(--text);margin-top:56px;padding-top:14px;font-s
 .article-page .article-body .lead{font-size:18px;line-height:1.7}
 .article-page .article-body h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:22px;font-weight:700;line-height:1.3;margin:36px 0 10px;padding:0;border:0;letter-spacing:-.01em}
 .article-page .article-body h2::before{content:"";display:block;width:32px;height:3px;background:var(--accent);margin-bottom:12px}
+/* Inline article images: one consistent frame size across every story */
+.article-page .article-body .inline-figure{margin:34px auto;max-width:760px}
+.article-page .article-body .inline-figure img{display:block;width:100%;height:auto;max-height:430px;object-fit:contain;background:var(--surface);border:1px solid var(--line)}
+.article-page .article-body .inline-figure figcaption{margin-top:10px;font-size:12px;line-height:1.5;color:var(--muted);text-align:center}
 .article-page .references{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .article-page .references h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;font-weight:700;margin:0 0 12px}
 .article-page .references h2::before{display:none}
@@ -69,4 +73,4 @@ footer{border-top:3px double var(--text);margin-top:56px;padding-top:14px;font-s
 .article-page .back{border-top:1px solid var(--line);margin-top:48px}
 .article-page footer{border-top:1px solid var(--line)}
 @media(max-width:900px){.feature{grid-template-columns:1fr;gap:18px}.feature .cover{aspect-ratio:16/9}}
-@media(max-width:640px){.wrap{padding:0 18px 48px}.brand{font-size:34px}.masthead nav{gap:14px}.feature h1{font-size:28px}.deck{font-size:16px}.card{flex-basis:300px}.article-page .article-head h1{font-size:32px}.article-page .article-body .lead{font-size:17px}.article-hero figcaption{font-size:10px}}
+@media(max-width:640px){.wrap{padding:0 18px 48px}.brand{font-size:34px}.masthead nav{gap:14px}.feature h1{font-size:28px}.deck{font-size:16px}.card{flex-basis:300px}.article-page .article-head h1{font-size:32px}.article-page .article-body .lead{font-size:17px}.article-hero figcaption{font-size:10px}.article-page .article-body .inline-figure{margin:26px auto}.article-page .article-body .inline-figure img{max-height:300px}.article-page .article-body .inline-figure figcaption{font-size:11px}}
