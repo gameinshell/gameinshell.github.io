@@ -13,8 +13,8 @@ a:hover{color:var(--accent)}
 .eyebrow{display:flex;align-items:center;gap:8px;margin:32px 0 0;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
 .dot{width:7px;height:7px;background:var(--accent);display:inline-block}
 .feature{display:grid;grid-template-columns:minmax(0,52%) minmax(0,1fr);gap:28px;align-items:center;padding:14px 0 24px;border-bottom:1px solid var(--text)}
-.feature .cover{aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
-.feature .cover img{display:block;width:100%;height:100%;object-fit:cover}
+.feature .cover{position:relative;aspect-ratio:16/9;overflow:hidden;min-width:0;width:100%;border:1px solid var(--line);background:var(--surface)}
+.feature .cover img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
 .feature h1{font-size:34px;line-height:1.2;font-weight:400;margin:0 0 10px}
 .deck{font-size:16px;line-height:1.55;color:var(--muted);margin:0 0 10px;max-width:900px}
 .feature .meta{margin-top:10px}
@@ -50,7 +50,7 @@ footer{border-top:3px double var(--text);margin-top:56px;padding-top:14px;font-s
 .article-page .article-head h1{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:44px;line-height:1.18;font-weight:700;letter-spacing:-.025em;margin:14px 0 12px;max-width:1080px}
 .article-page .byline{margin-top:0}
 .article-hero{margin:0 0 34px;border:1px solid var(--line);background:var(--surface);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-.article-hero img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.article-hero img{display:block;width:100%;max-width:100%;aspect-ratio:16/9;object-fit:cover}
 .article-hero figcaption{padding:9px 0 0;font-size:11px;letter-spacing:.04em;color:var(--muted)}
 .article-page .article-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;max-width:860px;font-size:16px;line-height:1.75}
 .article-page .article-body .lead{font-size:18px;line-height:1.7}
