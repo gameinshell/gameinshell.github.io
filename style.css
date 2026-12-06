@@ -6,7 +6,7 @@ a:hover{color:var(--accent)}
 .wrap{max-width:1440px;margin:0 auto;padding:0 48px 80px}
 .sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .masthead{padding:18px 0 12px;border-bottom:3px double var(--text)}
-.meta-row{display:flex;justify-content:space-between;gap:16px;font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+.meta-row{display:flex;justify-content:flex-end;gap:16px;font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
 .brand{font-size:46px;line-height:1;font-weight:400;letter-spacing:-.02em;text-align:center;margin:18px 0 4px}
 .tagline{text-align:center;font-size:13px;color:var(--muted);letter-spacing:.02em;margin:0 0 14px}
 .masthead nav{display:flex;justify-content:center;gap:24px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;border-top:1px solid var(--line);padding-top:10px}
@@ -15,6 +15,7 @@ a:hover{color:var(--accent)}
 .feature{display:grid;grid-template-columns:minmax(0,52%) minmax(0,1fr);gap:28px;align-items:center;padding:14px 0 24px;border-bottom:1px solid var(--text)}
 .feature .cover{position:relative;aspect-ratio:16/9;overflow:hidden;min-width:0;width:100%;border:1px solid var(--line);background:var(--surface)}
 .feature .cover img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.feature-body{min-width:0}
 .feature h1{font-size:34px;line-height:1.2;font-weight:400;margin:0 0 10px}
 .deck{font-size:16px;line-height:1.55;color:var(--muted);margin:0 0 10px;max-width:900px}
 .feature .meta{margin-top:10px}
@@ -23,10 +24,12 @@ a:hover{color:var(--accent)}
 .section-head h2{font-size:17px;font-weight:400;margin:0}
 .section-head span{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .rail{display:flex;gap:0;overflow-x:auto;scrollbar-width:thin;padding-bottom:8px}
-.card{flex:0 0 300px;border-right:1px solid var(--line);padding-right:18px;margin-right:18px;scroll-snap-align:start}
+.card{flex:0 0 340px;display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;border-right:1px solid var(--line);padding-right:18px;margin-right:18px;scroll-snap-align:start}
 .card:last-child{border-right:0;margin-right:0}
-.card-cover{height:96px;border:1px solid var(--line);background:var(--surface)}
-.card h3{font-size:17px;line-height:1.35;font-weight:400;margin:12px 0 8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card-cover{width:104px;height:70px;border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.card-cover img{display:block;width:100%;height:100%;object-fit:cover}
+.card-body{min-width:0}
+.card h3{font-size:14px;line-height:1.4;font-weight:400;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .card .meta{margin-top:8px;font-size:10px}
 footer{border-top:3px double var(--text);margin-top:56px;padding-top:14px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .breadcrumb{margin:28px 0 0;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
@@ -66,4 +69,4 @@ footer{border-top:3px double var(--text);margin-top:56px;padding-top:14px;font-s
 .article-page .back{border-top:1px solid var(--line);margin-top:48px}
 .article-page footer{border-top:1px solid var(--line)}
 @media(max-width:900px){.feature{grid-template-columns:1fr;gap:18px}.feature .cover{aspect-ratio:16/9}}
-@media(max-width:640px){.wrap{padding:0 18px 48px}.brand{font-size:34px}.masthead nav{gap:14px}.feature h1{font-size:28px}.deck{font-size:16px}.card{flex-basis:240px}.article-page .article-head h1{font-size:32px}.article-page .article-body .lead{font-size:17px}.article-hero figcaption{font-size:10px}}
+@media(max-width:640px){.wrap{padding:0 18px 48px}.brand{font-size:34px}.masthead nav{gap:14px}.feature h1{font-size:28px}.deck{font-size:16px}.card{flex-basis:300px}.article-page .article-head h1{font-size:32px}.article-page .article-body .lead{font-size:17px}.article-hero figcaption{font-size:10px}}
