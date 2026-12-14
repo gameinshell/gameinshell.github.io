@@ -95,6 +95,11 @@
       nav { gap:12px; font-size:10px; }
       .lede { font-size:17px; }
     }
+  
+    @media (max-width: 720px) {
+      .masthead { flex-wrap: wrap; gap: 10px 0; min-height: 0; padding: 16px 0; }
+      nav { flex-wrap: wrap; justify-content: flex-start; gap: 10px 16px; }
+    }
   </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://gameinshell.github.io/#website", "url": "https://gameinshell.github.io/", "name": "GameinShell", "description": "Dedicated to covering the Chinese games industry.", "inLanguage": "en", "publisher": {"@id": "https://gameinshell.github.io/#org"}}, {"@type": "Organization", "@id": "https://gameinshell.github.io/#org", "name": "GameinShell", "url": "https://gameinshell.github.io/", "email": "liulidao@gmail.com", "sameAs": ["https://x.com/RealGameinshell"]}]}</script>
 </head>
@@ -109,6 +114,8 @@
       </a>
       <nav aria-label="Main navigation">
         <a href="../">Articles</a>
+        <a href="../daily/">Daily</a>
+        <a href="../games/">Games</a>
         <a class="current" href="./">About</a>
         <a href="../archive/">Archive</a>
       </nav>
