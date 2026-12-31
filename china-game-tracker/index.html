@@ -11,7 +11,7 @@
   <meta property="og:title" content="China Game Tracker — 中国游戏产业追踪 Agent Skill">
   <meta property="og:description" content="让 AI 帮你持续追踪中国游戏公司、新游和产业动态，把每一条事实沉淀进可核查、可累积的 SQLite 数据库。">
   <meta property="og:url" content="https://gameinshell.github.io/china-game-tracker/">
-  <meta property="og:image" content="https://gameinshell.github.io/china-game-tracker/og.jpg">
+  <meta property="og:image" content="https://gameinshell.github.io/assets/og-home.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -19,7 +19,7 @@
   <meta name="twitter:site" content="@RealGameinshell">
   <meta name="twitter:title" content="China Game Tracker — 中国游戏产业追踪 Agent Skill">
   <meta name="twitter:description" content="让 AI 帮你持续追踪中国游戏公司、新游和产业动态，把每一条事实沉淀进可核查、可累积的 SQLite 数据库。">
-  <meta name="twitter:image" content="https://gameinshell.github.io/china-game-tracker/og.jpg">
+  <meta name="twitter:image" content="https://gameinshell.github.io/assets/og-home.jpg">
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,12 +84,6 @@
     .colophon { display:flex; justify-content:space-between; gap:20px; margin-top:80px; padding:22px 0 28px; border-top:1px solid var(--line); color:var(--muted); font-size:11px; letter-spacing:.09em; text-transform:uppercase; }
     .colophon a:hover { color:var(--accent); }
 
-    /* Hero artwork */
-    .hero-art { margin:60px 0 0; border:1px solid var(--ink); background:#f3eddf; overflow:hidden; }
-    .hero-art img { display:block; width:100%; height:auto; }
-    .hero-art figcaption { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 16px; padding:12px 16px; border-top:1px solid var(--ink); background:var(--paper); font-size:13px; color:var(--muted); letter-spacing:.02em; }
-    .hero-art figcaption b { color:var(--ink); font-weight:600; }
-
     /* Daily update pipeline band */
     .band { padding:56px 0 4px; }
     .band-label { display:flex; align-items:center; gap:12px; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
@@ -105,13 +99,11 @@
 
     /* Motion */
     @keyframes rise { from { opacity:0; transform:translateY(26px); } to { opacity:1; transform:none; } }
-    @keyframes settle { from { transform:scale(1.05); } to { transform:scale(1); } }
     @keyframes pulse { 0%,100% { transform:scale(1); opacity:1; } 50% { transform:scale(1.9); opacity:.3; } }
     @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:.2; } }
     @keyframes flowline { from { background-position:0 0; } to { background-position:14px 0; } }
 
     .js .hero .anim { animation:rise .9s cubic-bezier(.2,.7,.2,1) both; animation-delay:var(--ad,0ms); }
-    .js .hero-art img { animation:settle 1.9s cubic-bezier(.2,.7,.2,1) both; }
     .js .reveal { opacity:0; transform:translateY(26px); }
     .js .reveal.in { opacity:1; transform:none; transition:opacity .75s cubic-bezier(.2,.7,.2,1), transform .75s cubic-bezier(.2,.7,.2,1); transition-delay:calc(var(--d,0) * 70ms); }
 
@@ -130,10 +122,9 @@
       .flow .step { padding:20px 0; }
       .flow .step + .step { border-top:1px solid var(--line); }
       .flow h4 { font-size:26px; }
-      .hero-art { margin-top:44px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .js .hero .anim, .js .hero-art img, .js .reveal, .eyebrow::before, .flow .num i, .flow .link { animation:none !important; transition:none !important; opacity:1 !important; transform:none !important; }
+      .js .hero .anim, .js .reveal, .eyebrow::before, .flow .num i, .flow .link { animation:none !important; transition:none !important; opacity:1 !important; transform:none !important; }
       main { transition:none; }
     }
     @media (max-width:720px) {
@@ -190,14 +181,6 @@
           <span class="zh">数据只保存在本机</span><span class="en">Your data stays local</span>
           <span class="zh">v0.1.0 &middot; 2026</span><span class="en">v0.1.0 &middot; 2026</span>
         </div>
-
-        <figure class="hero-art anim" style="--ad:600ms">
-          <img src="hero.jpg" width="1600" height="914" alt="Scattered news signals being verified and aligned into a column of database records">
-          <figcaption>
-            <span class="zh"><b>每条事实都能回溯到出处。</b> 检索、核验、入库、成文，全程留在你自己的机器上。</span>
-            <span class="en"><b>Every fact traces back to a source.</b> Searched, verified, stored and written, all on your own machine.</span>
-          </figcaption>
-        </figure>
       </div>
 
       <section class="band">
@@ -245,7 +228,7 @@
           </div>
           <div class="item">
             <h3>每周产业汇总</h3>
-            <p>说「本周汇总」或 <code>weekly roundup</code>，会拉出整周全部事件，按重要性排序成周报，不受日报水位线影响。</p>
+            <p>说「本周汇总」或 <code>weekly roundup</code>，会拉出整周全部事件，按重要性排序成周报，不只看当天日报已经报过的内容。</p>
           </div>
           <div class="item">
             <h3>发现国产新游</h3>
@@ -261,7 +244,7 @@
           </div>
           <div class="item">
             <h3>导出文档</h3>
-            <p>明确说「导出成中英两份 MD」，会生成逐段对照版和纯英文版两份 Markdown。默认只在对话里输出、不落盘。</p>
+            <p>明确说「导出成中英两份 MD」，会生成逐段对照版和纯英文版两份 Markdown。默认只在对话里输出，不保存成文件。</p>
           </div>
         </div>
 
@@ -276,7 +259,7 @@
           </div>
           <div class="item">
             <h3>Weekly roundup</h3>
-            <p>Say <code>weekly roundup</code> to pull the full natural week of events, ranked by importance, independent of the daily watermark.</p>
+            <p>Say <code>weekly roundup</code> to pull the full natural week of events, ranked by importance, not limited to what the daily briefings already covered.</p>
           </div>
           <div class="item">
             <h3>Discover new Chinese games</h3>
@@ -292,7 +275,7 @@
           </div>
           <div class="item">
             <h3>Export</h3>
-            <p>Ask to "export to markdown" for two files: a paragraph-by-paragraph bilingual edition and an English-only roundup. By default it prints in chat and writes nothing to disk.</p>
+            <p>Ask to "export to markdown" for two files: a paragraph-by-paragraph bilingual edition and an English-only roundup. By default it prints in the chat and saves no file.</p>
           </div>
         </div>
       </section>
@@ -309,7 +292,7 @@
           </div>
           <div class="item">
             <h3>长期使用</h3>
-            <p>设置环境变量 <code>CHINA_GAME_TRACKER_DATA_DIR</code> 指向同一个数据目录，多个客户端就共用同一份 <code>tracker.db</code>，去重水位线和检查时间不会各算各的。SQLite 同一时间只允许一个写入方，更新任务一次只在一个客户端里跑。</p>
+            <p>设置环境变量 <code>CHINA_GAME_TRACKER_DATA_DIR</code> 指向同一个数据目录，多个客户端就共用同一份 <code>tracker.db</code>，去重记录和检查时间不会各算各的。SQLite 同一时间只允许一个写入方，更新任务一次只在一个客户端里跑。</p>
           </div>
           <div class="item">
             <h3>手动更新</h3>
